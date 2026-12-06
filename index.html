@@ -154,8 +154,26 @@ button:disabled{cursor:not-allowed;opacity:.4}
   .page::-webkit-scrollbar-thumb{background:var(--pudra-2);border-radius:8px}
   .page::-webkit-scrollbar-thumb:hover{background:var(--pudra-3)}
   .page-r::after{display:none}
+  /* Kompakt yerleşim: gün sayfası kaydırmadan sığsın */
+  .page{padding-top:18px;padding-bottom:18px}
+  .day-nav,.month-nav{min-height:58px;margin-bottom:8px}
+  .sec{margin-bottom:16px}
+  h2{font-size:1.35rem;margin-bottom:2px}
+  .tasks li,.goals li,.carry li{min-height:30px;padding:0}
+  .progress-wrap{margin-top:6px}
+  .glass{width:34px;height:42px}
+  .mood{width:46px;height:46px;font-size:1.5rem}
+  .mood-label,.water-info{margin-top:2px}
+  .lined{min-height:calc(var(--satir) * 5)}
+  #pageR:has(#dayNotes){display:flex;flex-direction:column}
+  .notes-sec{flex:1 1 auto;display:flex;flex-direction:column;min-height:calc(var(--satir) * 4 + 40px)}
+  #dayNotes{flex:1 1 auto;height:auto;min-height:calc(var(--satir) * 3);resize:none}
+  .cell{min-height:64px}
 }
-@media (min-width: 1280px) and (min-height: 560px){
+@media (min-width: 861px) and (min-height: 560px) and (max-height: 820px){
+  #taskHint{display:none}
+}
+@media (min-width: 1180px) and (min-height: 560px){
   .book .minis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px}
 }
 @media (min-width: 1500px) and (min-height: 560px){
@@ -721,7 +739,7 @@ function renderDay(){
       '<input id="taskInput" class="line-input" type="text" placeholder="Yeni görev yazıp Enter\'a basın…" autocomplete="off" maxlength="300">' +
       '<ul class="tasks" id="taskList"></ul>' +
       '<div class="progress-wrap" id="taskProg"></div>' +
-      '<p class="hint">Çift tıklayarak düzenleyin · ⋮⋮ tutamacından sürükleyin ya da tutamaçtayken ↑/↓ ile taşıyın · Günler arasında ← → tuşları</p>' +
+      '<p class="hint" id="taskHint">Çift tıklayarak düzenleyin · ⋮⋮ tutamacından sürükleyin ya da tutamaçtayken ↑/↓ ile taşıyın · Günler arasında ← → tuşları</p>' +
     '</section>' +
     '<section class="sec" aria-labelledby="hWater"><h2 id="hWater">Su takibi</h2>' +
       '<div class="water" id="water" role="group" aria-labelledby="hWater"></div>' +
@@ -733,7 +751,7 @@ function renderDay(){
     '</section>';
 
   pageR.innerHTML =
-    '<section class="sec" aria-labelledby="hNotes" style="margin-top:6px"><h2 id="hNotes"><label for="dayNotes">Notlar</label></h2>' +
+    '<section class="sec notes-sec" aria-labelledby="hNotes" style="margin-top:6px"><h2 id="hNotes"><label for="dayNotes">Notlar</label></h2>' +
       '<textarea id="dayNotes" class="lined" spellcheck="true" placeholder="Bugün aklından geçenler…">' + esc(d.notes) + '</textarea>' +
     '</section>' +
     '<section class="sec" aria-labelledby="hCarry"><h2 id="hCarry">Yarına kalanlar</h2>' +
